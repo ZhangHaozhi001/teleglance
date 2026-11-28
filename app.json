@@ -1,0 +1,1 @@
+{"edition":"202601","entrypoint":"index.html","min_app_version":"2.0.0","min_sdk_version":"0.0.16","name":"TeleGlance","package_id":"fun.teleglance.g2","permissions":[{"desc":"Fetch your Telegram unread queue from your own relay server and send replies you confirm on the glasses.","name":"network"}],"supported_languages":["en","zh"],"version":"1.0.0"}

@@ -1,0 +1,6 @@
+node_modules/
+dist/
+server/server-data/
+__pycache__/
+.env
+*.session
