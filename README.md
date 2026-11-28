@@ -73,10 +73,27 @@ python3 server/server.py            # http://0.0.0.0:8787
 npm install
 npm run dev                         # http://localhost:5173
 
-# 3) Simulator
-export PATH="$PWD/node_modules/.bin:$PATH"   # or use the evenhub tools you installed
-evenhub-simulator http://localhost:5173
+# 3) Simulator (terminal C)
+npm run simulate
 ```
+
+On a headless Linux box the simulator needs a virtual display:
+`Xvfb :99 & DISPLAY=:99 npm run simulate` (plus
+`libwebkit2gtk-4.1-0` installed). The simulator's automation API
+(`--automation-port 9898`) can drive the whole flow without a display
+session — `tools/drive_sim.py` does exactly that and regenerates every
+screenshot in `evidence/`.
+
+## Demo
+
+- **Video (2 min 42 s, silent screencast):** `docs/teleglance-demo.mp4`,
+  assembled from the simulator screenshot sequence; narration script in
+  `docs/DEMO-SCRIPT.md` (Chinese, with per-shot timings).
+- **Evidence:** `evidence/` holds the raw 576×288 simulator frames plus
+  `-view` renderings (the raw frame stores brightness in the alpha
+  channel; the view files map it to grayscale) for every step of the
+  flow: alert queue → detail → read-sync → paging → quick reply →
+  voice reply → empty state → a freshly injected alert jumping the queue.
 
 For real glasses / a remote phone, deploy the relay on any host you control
 and build with its URL: `VITE_RELAY_URL=https://your-relay.example npm run build`.
